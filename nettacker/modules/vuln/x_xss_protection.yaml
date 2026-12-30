@@ -2,8 +2,8 @@ info:
   name: x_xss_protection_vuln
   author: OWASP Nettacker Team
   severity: 3
-  description:
-  reference:
+  description: "The HTTP X-XSS-Protection header is deprecated and should not be used to enable legacy browser XSS auditors (such as '1' or '1; mode=block'), which were removed from modern browsers and could introduce cross-site leak or bypass risks. OWASP recommends setting 'X-XSS-Protection: 0' (or omitting the header) and relying on a strong Content-Security-Policy (CSP) instead."
+  reference: "https://owasp.org/www-project-secure-headers/#x-xss-protection"
   profiles:
     - vuln
     - http
@@ -36,5 +36,5 @@ payloads:
           conditions:
             headers:
               x-xss-protection:
-                regex: ^((?!1; mode=block).)+$
+                regex: '^\s*1\s*(?:;.*)?$'
                 reverse: false
